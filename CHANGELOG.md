@@ -3,6 +3,7 @@
 ## Not released yet
 
 * Add support for PHP 8.6
+* Fixed notifications whose body is `"0"` being rejected as empty, and titles equal to `"0"` being ignored by the CLI drivers
 
 ## 3.4.1 (2026-09-29)
 
