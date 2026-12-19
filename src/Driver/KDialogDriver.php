@@ -35,9 +35,11 @@ class KDialogDriver extends AbstractCliBasedDriver
     {
         $arguments = [];
 
-        if ($notification->getTitle()) {
+        $title = $notification->getTitle();
+
+        if (null !== $title && '' !== $title) {
             $arguments[] = '--title';
-            $arguments[] = $notification->getTitle();
+            $arguments[] = $title;
         }
 
         $arguments[] = '--passivepopup';

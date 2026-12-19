@@ -44,8 +44,10 @@ class AppleScriptDriver extends AbstractCliBasedDriver
     {
         $script = 'display notification ' . self::quote($notification->getBody() ?? '');
 
-        if ($notification->getTitle()) {
-            $script .= ' with title ' . self::quote($notification->getTitle());
+        $title = $notification->getTitle();
+
+        if (null !== $title && '' !== $title) {
+            $script .= ' with title ' . self::quote($title);
         }
 
         if ($notification->getOption('subtitle')) {

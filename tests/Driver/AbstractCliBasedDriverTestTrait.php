@@ -114,6 +114,14 @@ trait AbstractCliBasedDriverTestTrait
         $this->getDriver()->send((new Notification())->setBody(''));
     }
 
+    public function testTitleEqualToZeroIsNotIgnored(): void
+    {
+        $withoutTitle = $this->getCommandLineArguments($this->getDriver(), (new Notification())->setBody('body'));
+        $withTitle = $this->getCommandLineArguments($this->getDriver(), (new Notification())->setBody('body')->setTitle('0'));
+
+        $this->assertNotSame($withoutTitle, $withTitle);
+    }
+
     abstract protected function getDriver(): DriverInterface;
 
     abstract protected static function getExpectedCommandLineForNotification(): string;

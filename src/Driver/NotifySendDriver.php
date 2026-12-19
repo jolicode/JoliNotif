@@ -42,8 +42,10 @@ class NotifySendDriver extends AbstractCliBasedDriver
 
         $arguments[] = '--';
 
-        if ($notification->getTitle()) {
-            $arguments[] = $notification->getTitle();
+        $title = $notification->getTitle();
+
+        if (null !== $title && '' !== $title) {
+            $arguments[] = $title;
         }
 
         $arguments[] = $notification->getBody() ?? '';

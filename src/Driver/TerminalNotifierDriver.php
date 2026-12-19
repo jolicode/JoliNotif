@@ -39,9 +39,11 @@ class TerminalNotifierDriver extends AbstractCliBasedDriver
             $notification->getBody() ?? '',
         ];
 
-        if ($notification->getTitle()) {
+        $title = $notification->getTitle();
+
+        if (null !== $title && '' !== $title) {
             $arguments[] = '-title';
-            $arguments[] = $notification->getTitle();
+            $arguments[] = $title;
         }
 
         if ($notification->getIcon() && version_compare(OsHelper::getMacOSVersion(), '10.9.0', '>=')) {
