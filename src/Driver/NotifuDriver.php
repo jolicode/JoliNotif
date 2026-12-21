@@ -60,9 +60,11 @@ class NotifuDriver extends AbstractCliBasedDriver implements BinaryProviderInter
             $notification->getBody() ?? '',
         ];
 
-        if ($notification->getTitle()) {
+        $title = $notification->getTitle();
+
+        if (null !== $title && '' !== $title) {
             $arguments[] = '/p';
-            $arguments[] = $notification->getTitle();
+            $arguments[] = $title;
         }
 
         if ($notification->getIcon()) {

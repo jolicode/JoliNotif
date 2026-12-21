@@ -62,9 +62,11 @@ class SnoreToastDriver extends AbstractCliBasedDriver implements BinaryProviderI
             $notification->getBody() ?? '',
         ];
 
-        if ($notification->getTitle()) {
+        $title = $notification->getTitle();
+
+        if (null !== $title && '' !== $title) {
             $arguments[] = '-t';
-            $arguments[] = $notification->getTitle();
+            $arguments[] = $title;
         }
 
         if ($notification->getIcon()) {

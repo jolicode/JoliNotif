@@ -65,7 +65,7 @@ abstract class AbstractCliBasedDriver implements DriverInterface
 
     public function send(Notification $notification): bool
     {
-        if (!$notification->getBody()) {
+        if ('' === ($notification->getBody() ?? '')) {
             throw new InvalidNotificationException($notification, 'Notification body can not be empty');
         }
 
